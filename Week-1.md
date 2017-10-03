@@ -49,3 +49,13 @@ Consequently, the socket is not responsability of MHD any more.
 Allowing this option (upgrade from HTTP/1 to HTTP/2) will introduce several changes
 in MHD, so I will postpone this feature until the code for HTTP/2-only connections
 is stable.
+
+### Testing
+
+Of course <i class="fa fa-smile-o" aria-hidden="true" style="font-size:20px"></i>!
+
+Unit tests are a must for every new function.
+
+For end-to-end functionality, we can reuse the tests developed by MHD
+(see in *src/examples/* and *src/testcurl/*).
+For benchmarking, we will use the tool [h2load](https://nghttp2.org/documentation/h2load.1.html).
