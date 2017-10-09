@@ -1,3 +1,4 @@
+This week was all about ![***](https://http2.s106.net/images/sparkles.png)&nbsp;coding&nbsp;![***](https://http2.s106.net/images/sparkles.png)!
 
 What I learned this week:
   - [autoconf](https://www.gnu.org/software/autoconf/manual/autoconf.html) and how the configure script is generated.
