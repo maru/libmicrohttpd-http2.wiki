@@ -8,7 +8,7 @@ HTTP protocol.
 Its main feature is the use of a single connection between a client and a server.
 Major changes have been introduced in HTTP/2, such as frames,
 multiplexing, flow control, prioritization and
-[header compression(https://tools.ietf.org/html/rfc7541)],
+[header compression](https://tools.ietf.org/html/rfc7541),
 making it very different (even incompatible) from its predecessor HTTP/1.
 
 ## MHD
@@ -18,8 +18,8 @@ fast C library that implements HTTP server functionality. Some of its
 implementation characteristics include: different threading models,
 a reentrant API, fully HTTP/1.0 and HTTP/1.1 compliant.
 
-MHD can be used in embedded systems without thread support and different
-platforms, thanks to its small binary size and high performance.
+MHD can be used in different platforms and in embedded systems without thread support, 
+thanks to its small binary size and high performance.
 
 ## The project: MHD + HTTP/2
 
