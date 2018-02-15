@@ -9,6 +9,7 @@ What I learned this week:
   from user space.
 
   ![Difference between sendfile() and read()+write()](https://http2.s106.net/images/sendfile.png)
+
   *Difference between sendfile() and read()+write()*
 
 HTTP/1 allows only one request-response transaction per connection, and this
