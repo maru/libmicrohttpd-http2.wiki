@@ -1,3 +1,9 @@
+---
+layout: post
+categories: []
+title: Week 02
+---
+
 This week was all about MHD code analysis and design of the new API.
 
 ## MHD code
@@ -25,12 +31,10 @@ This week was all about MHD code analysis and design of the new API.
 
 These are the different states that a connection can be in:
 
-![Connection state: Request](https://http2.s106.net/images/connection_state-1.png)
-
+![Connection state: Request](https://http2.s106.net/images/connection_state-1.jpg)
 *Connection state: Request*
 
-![Connection state: Response](https://http2.s106.net/images/connection_state-2.png)
-
+![Connection state: Response](https://http2.s106.net/images/connection_state-2.jpg)
 *Connection state: Response*
 
 ## Design
@@ -38,8 +42,8 @@ These are the different states that a connection can be in:
 List inspired by *[The practice of programming](https://en.wikipedia.org/wiki/The_Practice_of_Programming)*:
 
   * Interfaces: what services and access are provided?  
-    * http2.c: handles a single HTTP/2 connection (session), with its own streams, frames, flow control, prioritization and server push services.
-      Defines the *MHD_connection_handle_read*, *MHD_connection_handle_idle* and *MHD_connection_handle_write* callback functions.
+    * connection_http2.c: handles a single HTTP/2 connection (session), with its own streams, frames, flow control, prioritization and server push services.
+      Defines its own *MHD_connection_handle_read*, *MHD_connection_handle_idle* and *MHD_connection_handle_write* HTTP2 functions.
   * Information hiding: what is visible? what is private?
     * Visible: same API as in **connection.h**:
       * MHD_set_http_callbacks_
