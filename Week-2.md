@@ -1,9 +1,3 @@
----
-layout: post
-categories: []
-title: Week 02
----
-
 This week was all about MHD code analysis and design of the new API.
 
 ## MHD code
@@ -32,9 +26,11 @@ This week was all about MHD code analysis and design of the new API.
 These are the different states that a connection can be in:
 
 ![Connection state: Request](https://http2.s106.net/images/connection_state-1.jpg)
+
 *Connection state: Request*
 
 ![Connection state: Response](https://http2.s106.net/images/connection_state-2.jpg)
+
 *Connection state: Response*
 
 ## Design
