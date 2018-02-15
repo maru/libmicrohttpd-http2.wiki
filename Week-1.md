@@ -16,17 +16,21 @@ We can differentiate three different parts in the libmicrohttpd-HTTP2 project:
 
   * The code to handle the connection and parse the HTTP request
     in *src/microhttpd/connection.c* is tightly coupled.
+
+    MHD was designed (and coded) with the HTTP state machine and parser mixed
+    with the socket read/write operations.
     We need to separate these two parts (the connection handler
     and the HTTP request parser) so it's easy to switch between protocols.
+
     Since HTTP/2 is binary (instead of textual) and
-    provides multiplexing (instead of ordered and blocking),
+    provides multiplexing (instead of ordered and blocking requests),
     the implementation code will be very different from the one for HTTP/1.
 
   * The [nghttp2](https://github.com/nghttp2/nghttp2) library works with
     byte strings (input and output), leaving outside its scope the handling
     of I/O operations.
 
-    Consequently, we need an *http2.c* file that will manage the
+    Consequently, we need a *connection_http2.c* file that will manage the
     HTTP2 connections, reading the data and passing it to nghttp2.
 
 
@@ -34,13 +38,13 @@ We can differentiate three different parts in the libmicrohttpd-HTTP2 project:
 
 A client has several ways to connect to an HTTP2 web server:
 
-  * Make an upgrade request using HTTP/1.1 over a clear text connection.
-  * Negotiate HTTP2 over a TLS connection.
-  * Simply issue HTTP2 requests over a clear text connection,
+  1. Send an upgrade request using HTTP/1.1 over a clear text connection.
+  2. Negotiate HTTP2 over a TLS connection.
+  3. Simply issue HTTP2 requests over a clear text connection,
     having prior knowledge that the server supports HTTP/2.
 
 The two last options talk directly HTTP/2 when sending data to the server.
-As a first step, we can start by implementing the *http2.c* functionality.
+As a first step, we can start by implementing the *connection_http2.c* functionality.
 
 The first option needs to switch from an HTTP/1 connection to an HTTP/2.
 MHD implements the upgrade request by giving the socket to the "MHD application"
@@ -51,10 +55,6 @@ in MHD, so I will postpone this feature until the code for HTTP/2-only connectio
 is stable.
 
 ### Testing
-
-Of course <i class="fa fa-smile-o" aria-hidden="true" style="font-size:20px"></i>!
-
-Unit tests are a must for every new function.
 
 For end-to-end functionality, we can reuse the tests developed by MHD
 (see in *src/examples/* and *src/testcurl/*).
