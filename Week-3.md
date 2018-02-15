@@ -1,6 +1,7 @@
-This week was all about ![***](https://http2.s106.net/images/sparkles.png)&nbsp;coding&nbsp;![***](https://http2.s106.net/images/sparkles.png)!
+This week was all about <span class="Emoji Emoji--forLinks" style="background-image:url('https://http2.s106.net/images/sparkles.png')" title="Sparkles" aria-label="Emoji: Sparkles">&nbsp;</span>coding<span class="Emoji Emoji--forLinks" style="background-image:url('https://http2.s106.net/images/sparkles.png')" title="Sparkles" aria-label="Emoji: Sparkles">&nbsp;</span>!
 
 What I learned this week:
+
   - [autoconf](https://www.gnu.org/software/autoconf/manual/autoconf.html) and how the configure script is generated.
   - [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/): get
     the correct compiler options (instead of hard-coding values)
@@ -20,9 +21,10 @@ I wrote the *skeleton* code needed to handle HTTP/2 connections:
     - Added `NGHTTP2_CPPFLAGS` and `NGHTTP2_LDFLAGS` for compiling.
     - <span class="note-08">Still not sure about the minimum version for nghttp2</span>
     - Preprocessor variable `HTTP2_SUPPORT` is defined when running configure:
-    ~~~~~~~~~~~~
-    ./configure --enable-http2 --with-nghttp2    
-    ~~~~~~~~~~~~
+
+      ~~~~~~~~~~~~
+      ./configure --enable-http2 --with-nghttp2    
+      ~~~~~~~~~~~~
 
   * Add **MHD_USE_HTTP2** to enum MHD_FLAG:
     - The server accepts only HTTP2 connections (for now).
