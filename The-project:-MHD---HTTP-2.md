@@ -1,6 +1,3 @@
-Inspired by [GSoC](https://developers.google.com/open-source/gsoc/), I'll
-spend 12 weeks adding HTTP/2 support to libmicrohttpd (MHD).
-
 ## HTTP/2
 
 [HTTP/2](https://tools.ietf.org/html/rfc7540) is the lastest version of the
