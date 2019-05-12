@@ -1,3 +1,4 @@
+# MSoC (Maru's Summer of Code)
 Inspired by [GSoC](https://developers.google.com/open-source/gsoc/), I'll
 spend 12 weeks adding HTTP/2 support to libmicrohttpd (MHD).
 
